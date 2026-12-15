@@ -1533,7 +1533,10 @@ function bind(){
 
   $('#btnAgain').onclick = () => {
     state.teams.forEach(t => t.score = 0);
-    state.solved = []; history = []; save(); renderAll();
+    state.solved = []; history = [];
+    state.orderPos = 0;
+    if (state.order.length) state.turn = state.order[0];
+    save(); renderAll();
     renderOrderCards(false); show('scr-order');
   };
   $('#btnHome').onclick = () => {
