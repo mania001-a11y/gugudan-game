@@ -1446,6 +1446,13 @@ function renderAll(){
   renderChips($('#chipbarMush'));
   $('#turnName').textContent = teamName(currentTeam());
   $('#btn-sound').textContent = state.sound ? '🔊' : '🔈';
+  const rb = $('#btn-resume');
+  if (state.solved.length > 0){
+    rb.classList.remove('hidden');
+    rb.textContent = '이어서 하기 (' + state.solved.length + '/20 문제 풀었어요)';
+  }else{
+    rb.classList.add('hidden');
+  }
 }
 
 /* ---------- 진행 ---------- */
@@ -1571,10 +1578,6 @@ function init(){
   bind();
   fit();
   renderAll();
-  if (hadSave && state.solved.length > 0){
-    $('#btn-resume').classList.remove('hidden');
-    $('#btn-resume').textContent = '이어서 하기 (' + state.solved.length + '/20 문제 풀었어요)';
-  }
   $('#btn-sound').textContent = state.sound ? '🔊' : '🔈';
 }
 init();
