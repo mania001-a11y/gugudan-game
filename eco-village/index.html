@@ -255,14 +255,15 @@ body{
 .left-count b{color:var(--orange);font-size:calc(30px * var(--s));}
 .board-body{position:absolute;left:0;right:0;top:calc(88px * var(--s));bottom:0;display:flex;gap:calc(18px * var(--s));padding:calc(20px * var(--s));}
 .tiles{
-  flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);
-  gap:calc(14px * var(--s));min-width:0;
+  flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));
+  gap:calc(14px * var(--s));min-width:0;min-height:0;
 }
 
 /* 마을 버섯집 타일 */
 .tile{
   position:relative;border:0;background:none;padding:0;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  height:100%;min-height:0;
   filter:drop-shadow(0 calc(7px * var(--s)) calc(8px * var(--s)) rgba(60,40,10,.28));
   transition:transform .16s ease, filter .16s ease;
   font-family:inherit;
@@ -289,7 +290,7 @@ body{
   display:grid;place-items:center;flex:none;
 }
 .tile .num{
-  font-size:calc(52px * var(--s));color:#5A3A14;line-height:1;margin-top:calc(-4px * var(--s));
+  font-size:calc(46px * var(--s));color:#5A3A14;line-height:1;margin-top:calc(-4px * var(--s));
   text-shadow:0 calc(2px * var(--s)) 0 rgba(255,255,255,.9);
 }
 .tile.c1 .cap{background:linear-gradient(#8CC63F,#6BA324);}
